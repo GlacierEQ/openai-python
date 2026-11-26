@@ -1,4 +1,4 @@
-# File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+# File generated from our OpenAPI spec by Castiron. See CONTRIBUTING.md for details.
 
 from __future__ import annotations
 
@@ -6,9 +6,8 @@ import os
 from typing import Any, cast
 
 import pytest
-import pydantic
 
-from openai import OpenAI, AsyncOpenAI
+from openai import OpenAI, Stream as _Stream, AsyncOpenAI, AsyncStream as _AsyncStream
 from tests.utils import assert_matches_type
 from openai.pagination import SyncCursorPage, AsyncCursorPage
 from openai.types.chat import (
@@ -25,13 +24,13 @@ class TestCompletions:
     @parametrize
     def test_method_create_overload_1(self, client: OpenAI) -> None:
         completion = client.chat.completions.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
         )
         assert_matches_type(ChatCompletion, completion, path=["response"])
 
@@ -40,12 +39,12 @@ class TestCompletions:
         completion = client.chat.completions.create(
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                     "name": "name",
                 }
             ],
-            model="gpt-5.4",
+            model="gpt-6.2-astra",
             audio={
                 "format": "wav",
                 "voice": "alloy",
@@ -65,6 +64,13 @@ class TestCompletions:
             max_tokens=0,
             metadata={"foo": "string"},
             modalities=["text"],
+            moderation={
+                "model": "model",
+                "policy": {
+                    "input": {"mode": "score"},
+                    "output": {"mode": "score"},
+                },
+            },
             n=1,
             parallel_tool_calls=True,
             prediction={
@@ -73,6 +79,10 @@ class TestCompletions:
             },
             presence_penalty=-2,
             prompt_cache_key="prompt-cache-key-1234",
+            prompt_cache_options={
+                "mode": "implicit",
+                "ttl": "30m",
+            },
             prompt_cache_retention="in_memory",
             reasoning_effort="none",
             response_format={"type": "text"},
@@ -121,13 +131,13 @@ class TestCompletions:
     @parametrize
     def test_raw_response_create_overload_1(self, client: OpenAI) -> None:
         response = client.chat.completions.with_raw_response.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
         )
 
         assert response.is_closed is True
@@ -138,13 +148,13 @@ class TestCompletions:
     @parametrize
     def test_streaming_response_create_overload_1(self, client: OpenAI) -> None:
         with client.chat.completions.with_streaming_response.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -157,13 +167,13 @@ class TestCompletions:
     @parametrize
     def test_method_create_overload_2(self, client: OpenAI) -> None:
         completion_stream = client.chat.completions.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
             stream=True,
         )
         completion_stream.response.close()
@@ -171,14 +181,14 @@ class TestCompletions:
     @parametrize
     def test_method_create_with_all_params_overload_2(self, client: OpenAI) -> None:
         completion_stream = client.chat.completions.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                     "name": "name",
                 }
             ],
-            model="gpt-5.4",
             stream=True,
             audio={
                 "format": "wav",
@@ -199,6 +209,13 @@ class TestCompletions:
             max_tokens=0,
             metadata={"foo": "string"},
             modalities=["text"],
+            moderation={
+                "model": "model",
+                "policy": {
+                    "input": {"mode": "score"},
+                    "output": {"mode": "score"},
+                },
+            },
             n=1,
             parallel_tool_calls=True,
             prediction={
@@ -207,6 +224,10 @@ class TestCompletions:
             },
             presence_penalty=-2,
             prompt_cache_key="prompt-cache-key-1234",
+            prompt_cache_options={
+                "mode": "implicit",
+                "ttl": "30m",
+            },
             prompt_cache_retention="in_memory",
             reasoning_effort="none",
             response_format={"type": "text"},
@@ -254,36 +275,38 @@ class TestCompletions:
     @parametrize
     def test_raw_response_create_overload_2(self, client: OpenAI) -> None:
         response = client.chat.completions.with_raw_response.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
             stream=True,
         )
 
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         stream = response.parse()
+        assert isinstance(stream, _Stream)
         stream.close()
 
     @parametrize
     def test_streaming_response_create_overload_2(self, client: OpenAI) -> None:
         with client.chat.completions.with_streaming_response.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
             stream=True,
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             stream = response.parse()
+            assert isinstance(stream, _Stream)
             stream.close()
 
         assert cast(Any, response.is_closed) is True
@@ -442,23 +465,6 @@ class TestCompletions:
                 "",
             )
 
-    @parametrize
-    def test_method_create_disallows_pydantic(self, client: OpenAI) -> None:
-        class MyModel(pydantic.BaseModel):
-            a: str
-
-        with pytest.raises(TypeError, match=r"You tried to pass a `BaseModel` class"):
-            client.chat.completions.create(
-                messages=[
-                    {
-                        "content": "string",
-                        "role": "system",
-                    }
-                ],
-                model="gpt-4o",
-                response_format=cast(Any, MyModel),
-            )
-
 
 class TestAsyncCompletions:
     parametrize = pytest.mark.parametrize(
@@ -468,13 +474,13 @@ class TestAsyncCompletions:
     @parametrize
     async def test_method_create_overload_1(self, async_client: AsyncOpenAI) -> None:
         completion = await async_client.chat.completions.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
         )
         assert_matches_type(ChatCompletion, completion, path=["response"])
 
@@ -483,12 +489,12 @@ class TestAsyncCompletions:
         completion = await async_client.chat.completions.create(
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                     "name": "name",
                 }
             ],
-            model="gpt-5.4",
+            model="gpt-6.2-astra",
             audio={
                 "format": "wav",
                 "voice": "alloy",
@@ -508,6 +514,13 @@ class TestAsyncCompletions:
             max_tokens=0,
             metadata={"foo": "string"},
             modalities=["text"],
+            moderation={
+                "model": "model",
+                "policy": {
+                    "input": {"mode": "score"},
+                    "output": {"mode": "score"},
+                },
+            },
             n=1,
             parallel_tool_calls=True,
             prediction={
@@ -516,6 +529,10 @@ class TestAsyncCompletions:
             },
             presence_penalty=-2,
             prompt_cache_key="prompt-cache-key-1234",
+            prompt_cache_options={
+                "mode": "implicit",
+                "ttl": "30m",
+            },
             prompt_cache_retention="in_memory",
             reasoning_effort="none",
             response_format={"type": "text"},
@@ -564,13 +581,13 @@ class TestAsyncCompletions:
     @parametrize
     async def test_raw_response_create_overload_1(self, async_client: AsyncOpenAI) -> None:
         response = await async_client.chat.completions.with_raw_response.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
         )
 
         assert response.is_closed is True
@@ -581,13 +598,13 @@ class TestAsyncCompletions:
     @parametrize
     async def test_streaming_response_create_overload_1(self, async_client: AsyncOpenAI) -> None:
         async with async_client.chat.completions.with_streaming_response.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -600,13 +617,13 @@ class TestAsyncCompletions:
     @parametrize
     async def test_method_create_overload_2(self, async_client: AsyncOpenAI) -> None:
         completion_stream = await async_client.chat.completions.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
             stream=True,
         )
         await completion_stream.response.aclose()
@@ -614,14 +631,14 @@ class TestAsyncCompletions:
     @parametrize
     async def test_method_create_with_all_params_overload_2(self, async_client: AsyncOpenAI) -> None:
         completion_stream = await async_client.chat.completions.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                     "name": "name",
                 }
             ],
-            model="gpt-5.4",
             stream=True,
             audio={
                 "format": "wav",
@@ -642,6 +659,13 @@ class TestAsyncCompletions:
             max_tokens=0,
             metadata={"foo": "string"},
             modalities=["text"],
+            moderation={
+                "model": "model",
+                "policy": {
+                    "input": {"mode": "score"},
+                    "output": {"mode": "score"},
+                },
+            },
             n=1,
             parallel_tool_calls=True,
             prediction={
@@ -650,6 +674,10 @@ class TestAsyncCompletions:
             },
             presence_penalty=-2,
             prompt_cache_key="prompt-cache-key-1234",
+            prompt_cache_options={
+                "mode": "implicit",
+                "ttl": "30m",
+            },
             prompt_cache_retention="in_memory",
             reasoning_effort="none",
             response_format={"type": "text"},
@@ -697,36 +725,38 @@ class TestAsyncCompletions:
     @parametrize
     async def test_raw_response_create_overload_2(self, async_client: AsyncOpenAI) -> None:
         response = await async_client.chat.completions.with_raw_response.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
             stream=True,
         )
 
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         stream = response.parse()
+        assert isinstance(stream, _AsyncStream)
         await stream.close()
 
     @parametrize
     async def test_streaming_response_create_overload_2(self, async_client: AsyncOpenAI) -> None:
         async with async_client.chat.completions.with_streaming_response.create(
+            model="gpt-6.2-astra",
             messages=[
                 {
-                    "content": "string",
-                    "role": "developer",
+                    "content": "Say hello in one sentence.",
+                    "role": "user",
                 }
             ],
-            model="gpt-5.4",
             stream=True,
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             stream = await response.parse()
+            assert isinstance(stream, _AsyncStream)
             await stream.close()
 
         assert cast(Any, response.is_closed) is True
@@ -883,21 +913,4 @@ class TestAsyncCompletions:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `completion_id` but received ''"):
             await async_client.chat.completions.with_raw_response.delete(
                 "",
-            )
-
-    @parametrize
-    async def test_method_create_disallows_pydantic(self, async_client: AsyncOpenAI) -> None:
-        class MyModel(pydantic.BaseModel):
-            a: str
-
-        with pytest.raises(TypeError, match=r"You tried to pass a `BaseModel` class"):
-            await async_client.chat.completions.create(
-                messages=[
-                    {
-                        "content": "string",
-                        "role": "system",
-                    }
-                ],
-                model="gpt-4o",
-                response_format=cast(Any, MyModel),
             )

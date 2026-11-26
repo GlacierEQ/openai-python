@@ -1,4 +1,4 @@
-# File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+# File generated from our OpenAPI spec by Castiron. See CONTRIBUTING.md for details.
 
 from typing import List, Union, Optional
 from typing_extensions import Literal, Annotated, TypeAlias
@@ -33,4 +33,9 @@ class ContainerAuto(BaseModel):
     """Network access policy for the container."""
 
     skills: Optional[List[Skill]] = None
-    """An optional list of skills referenced by id or inline data."""
+    """An optional list of skills referenced by id or inline data.
+
+    Across all inline skills in this list, decoded ZIP data must total at most 50
+    MiB and Base64 text must total at most 70,254,592 characters, including line
+    breaks. Skill references do not count toward these limits.
+    """

@@ -1,4 +1,4 @@
-# File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+# File generated from our OpenAPI spec by Castiron. See CONTRIBUTING.md for details.
 
 from __future__ import annotations
 
@@ -37,6 +37,7 @@ class TestConversations:
                 }
             ],
             metadata={"foo": "string"},
+            safety_identifier="safety_identifier",
         )
         assert_matches_type(Conversation, conversation, path=["response"])
 
@@ -201,6 +202,7 @@ class TestAsyncConversations:
                 }
             ],
             metadata={"foo": "string"},
+            safety_identifier="safety_identifier",
         )
         assert_matches_type(Conversation, conversation, path=["response"])
 
